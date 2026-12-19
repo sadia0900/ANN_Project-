@@ -2,26 +2,24 @@
 
 **Course:** CS320 — Artificial Neural Networks & Deep Learning (BSAI-2k24, Fall 2026)  
 **Instructor:** Dr. Sadia Shakil  
-**Dataset:** VitalDB Arrhythmia Database (PhysioNet v1.0.0, ECG Lead II @ 500 Hz, 482 surgical cases)
+**Dataset:** VitalDB Arrhythmia Database (PhysioNet v1.0.0, `SNUADC/ECG_II` @ 500 Hz, 10 s windows = 5,000 samples, 6 `MAIN_CLASSES`)
 
-## Group Members & Branches
+## Group Members, Models & Colab Notebooks
 
-| Member | Reg. No. | Branch | Primary Scope |
-| :--- | :--- | :--- | :--- |
-| Sadia Halima | 506955 | `sadia-halima` | Data pipeline, patient-disjoint & random splits (E2), handcrafted features, **MLP (B1)**, **Plain 3-Block 1D CNN (B2)**, SNR noise stress test (E8) |
-| Sadia Ahmad | 524254 | `sadia-ahmad` | **1D VGG-Style CNN (M1)**, **1D Inception CNN (M2)**, shared evaluation/bootstrap CIs, class-imbalance ablation (E3), ECE calibration (E7) |
-| Saliha Waqas | 514254 | `saliha-waqas` | **1D ResNet (M3)**, **Mixed Dilated 1D ResNet (M4)**, regularization & augmentation ablation (E4), error analysis & saliency (E5) |
+| Member | Reg. No. | Branch | Models & Experiments | Colab Notebook |
+| :--- | :--- | :--- | :--- | :--- |
+| Sadia Halima | 506955 | `sadia-halima` | Data protocol (`w10_s10`), **B1: MLP**, **B2: Plain 1D CNN**, **E2/H1** leakage, **E8** SNR noise stress | `notebooks/01_sadia_halima_colab.ipynb` |
+| Sadia Ahmad | 524254 | `sadia-ahmad` | **M1: 1D VGG**, **M2: 1D Inception**, **E3** imbalance losses, **E7** ECE calibration & bootstrap CIs | `notebooks/02_sadia_ahmad_colab.ipynb` |
+| Saliha Waqas | 514254 | `saliha-waqas` | **M3: 1D ResNet**, **M4: Mixed Dilated 1D ResNet**, **E4/H4** reg/aug, **E5** error analysis & IG/occlusion | `notebooks/03_saliha_waqas_colab.ipynb` |
 
-## Repository Workflow
+## Unified Reproducibility Workflow (`main`)
 
-1. Pull the latest `main` before starting:
+1. Run any member notebook above in **Google Colab (T4 GPU)** — the first notebook run downloads PhysioNet annotations (`~2s`), runs `src.download` + `src.preprocess`, and caches `w10_s10_X.npy` + `w10_s10_meta.csv` in `MyDrive/CS320_VitalDB` so all 3 members reuse the exact same dataset and locked `splits/patient_p*.csv`.
+2. Run all automated unit tests locally or in Colab:
    ```bash
-   git checkout main
-   git pull origin main
+   python -m pytest -v
    ```
-2. Switch to your assigned branch:
+3. Aggregate all 3 members' results into one master comparison table:
    ```bash
-   git checkout <your-branch-name>
+   python scripts/compare_all_models.py --results-dir results --out-dir results/comparison
    ```
-3. Commit and push changes to your own branch, then merge into `main` via Pull Request after group review.
-4. Keep random seeds, split manifests (`splits/`), and experiment configs (`configs/`) pinned for reproducibility.

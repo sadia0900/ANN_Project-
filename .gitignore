@@ -37,3 +37,7 @@ data/processed/
 *.pt
 *.pth
 requirements-local.txt
+results/preds/
+results/checkpoints/
+
+ann_colab.zip
