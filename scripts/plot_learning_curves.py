@@ -29,9 +29,9 @@ def plot_curves(series_list, out_path: Path, title: str) -> None:
     ax2.set_title("Validation Macro-F1 vs. Epoch")
     ax2.set_xlabel("Epoch")
     ax2.set_ylabel("Validation Macro-F1")
-    ax2.set_ylim(0.0, 0.55)
+    ax2.set_ylim(0.0, 0.62)
     ax2.grid(True, linestyle=":", alpha=0.5)
-    ax2.legend(fontsize=8)
+    ax2.legend(loc="lower right", fontsize=8, framealpha=0.92)
 
     fig.suptitle(title, fontsize=12, fontweight="bold")
     fig.tight_layout()
