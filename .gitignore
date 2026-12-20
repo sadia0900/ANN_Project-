@@ -39,5 +39,6 @@ data/processed/
 requirements-local.txt
 results/preds/
 results/checkpoints/
+test_predictions.npz
 
 ann_colab.zip
