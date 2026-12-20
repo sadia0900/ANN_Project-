@@ -1,0 +1,1246 @@
+{
+  "architecture_theory_checks": {
+    "vgg_three_k3_vs_k7_c64": {
+      "n_stacked_k3_layers": 3.0,
+      "receptive_field": 7.0,
+      "large_kernel_weights": 28672.0,
+      "stacked_k3_weights": 36864.0,
+      "weight_ratio_stacked_over_large": 1.2857142857142858
+    },
+    "inception_1x1_bottleneck_c128": {
+      "weights_without_bottleneck": 20480.0,
+      "weights_with_bottleneck": 4608.0,
+      "macs_without_bottleneck": 25600000.0,
+      "macs_with_bottleneck": 5760000.0,
+      "reduction_percent": 77.5
+    }
+  },
+  "runs": {
+    "e1_vgg1d_ce": {
+      "run_name": "e1_vgg1d_ce",
+      "model": "vgg1d",
+      "loss": "ce",
+      "trainable_params": 408998,
+      "best_epoch": 9,
+      "best_val_macro_f1": 0.40963017886212666,
+      "test_metrics": {
+        "macro_f1": 0.43194761627482503,
+        "balanced_accuracy": 0.4343796848941938,
+        "accuracy": 0.7878698224852071,
+        "macro_pr_auc": 0.4536638704824096,
+        "per_class": {
+          "N": {
+            "precision": 0.8516968851696886,
+            "recall": 0.8417183551573627,
+            "f1": 0.8466782206816869,
+            "pr_auc": 0.893702662568856,
+            "support": 4353
+          },
+          "AFIB/AFL": {
+            "precision": 0.8677685950413223,
+            "recall": 0.906288532675709,
+            "f1": 0.8866103739445115,
+            "pr_auc": 0.9525395084888107,
+            "support": 1622
+          },
+          "SND": {
+            "precision": 0.3215339233038348,
+            "recall": 0.36333333333333334,
+            "f1": 0.3411580594679186,
+            "pr_auc": 0.2769161297818503,
+            "support": 300
+          },
+          "Patterned Ventricular Ectopy": {
+            "precision": 0.36464088397790057,
+            "recall": 0.40993788819875776,
+            "f1": 0.38596491228070173,
+            "pr_auc": 0.5036034368205855,
+            "support": 161
+          },
+          "Patterned Atrial Ectopy": {
+            "precision": 0.288135593220339,
+            "recall": 0.085,
+            "f1": 0.13127413127413126,
+            "pr_auc": 0.07792159398621523,
+            "support": 200
+          },
+          "WAP/MAT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.01729989124813963,
+            "support": 124
+          }
+        },
+        "confusion_matrix_counts": [
+          [
+            3664,
+            208,
+            226,
+            87,
+            38,
+            130
+          ],
+          [
+            127,
+            1470,
+            4,
+            21,
+            0,
+            0
+          ],
+          [
+            157,
+            1,
+            109,
+            1,
+            2,
+            30
+          ],
+          [
+            85,
+            10,
+            0,
+            66,
+            0,
+            0
+          ],
+          [
+            147,
+            5,
+            0,
+            6,
+            17,
+            25
+          ],
+          [
+            122,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.8417183551573627,
+            0.047783138065701815,
+            0.05191821732138755,
+            0.019986216402481046,
+            0.008729611762003216,
+            0.029864461291063633
+          ],
+          [
+            0.07829839704069051,
+            0.906288532675709,
+            0.002466091245376079,
+            0.012946979038224414,
+            0.0,
+            0.0
+          ],
+          [
+            0.5233333333333333,
+            0.0033333333333333335,
+            0.36333333333333334,
+            0.0033333333333333335,
+            0.006666666666666667,
+            0.1
+          ],
+          [
+            0.5279503105590062,
+            0.062111801242236024,
+            0.0,
+            0.40993788819875776,
+            0.0,
+            0.0
+          ],
+          [
+            0.735,
+            0.025,
+            0.0,
+            0.03,
+            0.085,
+            0.125
+          ],
+          [
+            0.9838709677419355,
+            0.0,
+            0.0,
+            0.0,
+            0.016129032258064516,
+            0.0
+          ]
+        ],
+        "class_names": [
+          "N",
+          "AFIB/AFL",
+          "SND",
+          "Patterned Ventricular Ectopy",
+          "Patterned Atrial Ectopy",
+          "WAP/MAT"
+        ]
+      },
+      "test_bootstrap_ci": {
+        "n_cases": 73,
+        "n_bootstrap": 1000,
+        "macro_f1": {
+          "mean": 0.42740337474048606,
+          "std": 0.04114713547631134,
+          "ci_low": 0.35014930075930184,
+          "ci_high": 0.5113599450116159
+        },
+        "balanced_accuracy": {
+          "mean": 0.45170739083265943,
+          "std": 0.05486514649393088,
+          "ci_low": 0.3565477000884094,
+          "ci_high": 0.5590956485688621
+        },
+        "accuracy": {
+          "mean": 0.7868296945881674,
+          "std": 0.0344830581690788,
+          "ci_low": 0.7183182003556494,
+          "ci_high": 0.8536201731294678
+        }
+      },
+      "calibration_e7": {
+        "fit_summary": {
+          "temperature": 2.11618709564209,
+          "val_nll_before": 1.0565211772918701,
+          "val_nll_after": 0.7963785529136658
+        },
+        "test_ece_before": 0.08925942328907328,
+        "test_ece_after": 0.07337969435963052,
+        "test_mce_before": 0.2812238335609436,
+        "test_mce_after": 0.14735331679350577
+      },
+      "artifacts": {
+        "checkpoint": "results/sadia_ahmad_p0/e1_vgg1d_ce/best_model.pt",
+        "confusion_matrix": "results/sadia_ahmad_p0/e1_vgg1d_ce/confusion_matrix.png",
+        "reliability_diagram": "results/sadia_ahmad_p0/e1_vgg1d_ce/reliability_diagram.png"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6529774516616516,
+          "val_macro_f1": 0.128716675533487,
+          "val_balanced_accuracy": 0.16651372638984477
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4020722834621838,
+          "val_macro_f1": 0.38665959523959387,
+          "val_balanced_accuracy": 0.455194965145922
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3327765877684009,
+          "val_macro_f1": 0.010830530933560588,
+          "val_balanced_accuracy": 0.15080058352597925
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.2702478203012132,
+          "val_macro_f1": 0.29529558397495786,
+          "val_balanced_accuracy": 0.40864521291675215
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.23650317867010068,
+          "val_macro_f1": 0.34168864526447545,
+          "val_balanced_accuracy": 0.3685505184430735
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.2092568284311364,
+          "val_macro_f1": 0.38729887952073166,
+          "val_balanced_accuracy": 0.44114584975610205
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.1970850778936431,
+          "val_macro_f1": 0.24584254718291232,
+          "val_balanced_accuracy": 0.3416066779628078
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.17888522946166058,
+          "val_macro_f1": 0.21050763041133547,
+          "val_balanced_accuracy": 0.298932820352089
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.1687408364944897,
+          "val_macro_f1": 0.40963017886212666,
+          "val_balanced_accuracy": 0.44909166539330214
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.16148143853339714,
+          "val_macro_f1": 0.32027366059017526,
+          "val_balanced_accuracy": 0.3685596290164901
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.15493671587922098,
+          "val_macro_f1": 0.37499539448945546,
+          "val_balanced_accuracy": 0.4056066619814595
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.14954961353544033,
+          "val_macro_f1": 0.26483040727527896,
+          "val_balanced_accuracy": 0.33314814187057445
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.14220157927752128,
+          "val_macro_f1": 0.3843073378073231,
+          "val_balanced_accuracy": 0.4316575345375542
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.11230308023657828,
+          "val_macro_f1": 0.3871610535597472,
+          "val_balanced_accuracy": 0.44458378360598433
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.10540056306496964,
+          "val_macro_f1": 0.016128940776704907,
+          "val_balanced_accuracy": 0.16720195763554332
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.10688402618378778,
+          "val_macro_f1": 0.17057265518900666,
+          "val_balanced_accuracy": 0.33273554921840964
+        }
+      ]
+    },
+    "e1_inception1d_ce": {
+      "run_name": "e1_inception1d_ce",
+      "model": "inception1d",
+      "loss": "ce",
+      "trainable_params": 49518,
+      "best_epoch": 14,
+      "best_val_macro_f1": 0.3740095019692416,
+      "test_metrics": {
+        "macro_f1": 0.4106228760608826,
+        "balanced_accuracy": 0.45786567230694497,
+        "accuracy": 0.7877218934911243,
+        "macro_pr_auc": 0.459927321571915,
+        "per_class": {
+          "N": {
+            "precision": 0.8395245170876672,
+            "recall": 0.9085688031242821,
+            "f1": 0.8726831421006178,
+            "pr_auc": 0.8559836033053816,
+            "support": 4353
+          },
+          "AFIB/AFL": {
+            "precision": 0.8160278745644599,
+            "recall": 0.7219482120838471,
+            "f1": 0.766110565914295,
+            "pr_auc": 0.8921141162475957,
+            "support": 1622
+          },
+          "SND": {
+            "precision": 0.2608695652173913,
+            "recall": 0.12,
+            "f1": 0.1643835616438356,
+            "pr_auc": 0.14880070807110315,
+            "support": 300
+          },
+          "Patterned Ventricular Ectopy": {
+            "precision": 0.40540540540540543,
+            "recall": 0.9316770186335404,
+            "f1": 0.5649717514124294,
+            "pr_auc": 0.766118545177954,
+            "support": 161
+          },
+          "Patterned Atrial Ectopy": {
+            "precision": 0.18055555555555555,
+            "recall": 0.065,
+            "f1": 0.09558823529411764,
+            "pr_auc": 0.07763642531182521,
+            "support": 200
+          },
+          "WAP/MAT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.018910531317630146,
+            "support": 124
+          }
+        },
+        "confusion_matrix_counts": [
+          [
+            3955,
+            124,
+            68,
+            132,
+            40,
+            34
+          ],
+          [
+            335,
+            1171,
+            24,
+            75,
+            17,
+            0
+          ],
+          [
+            122,
+            133,
+            36,
+            7,
+            2,
+            0
+          ],
+          [
+            7,
+            4,
+            0,
+            150,
+            0,
+            0
+          ],
+          [
+            177,
+            2,
+            2,
+            6,
+            13,
+            0
+          ],
+          [
+            115,
+            1,
+            8,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.9085688031242821,
+            0.02848610153916839,
+            0.01562141052147944,
+            0.030323914541695383,
+            0.009189065012634964,
+            0.00781070526073972
+          ],
+          [
+            0.2065351418002466,
+            0.7219482120838471,
+            0.014796547472256474,
+            0.04623921085080148,
+            0.010480887792848335,
+            0.0
+          ],
+          [
+            0.4066666666666667,
+            0.44333333333333336,
+            0.12,
+            0.023333333333333334,
+            0.006666666666666667,
+            0.0
+          ],
+          [
+            0.043478260869565216,
+            0.024844720496894408,
+            0.0,
+            0.9316770186335404,
+            0.0,
+            0.0
+          ],
+          [
+            0.885,
+            0.01,
+            0.01,
+            0.03,
+            0.065,
+            0.0
+          ],
+          [
+            0.9274193548387096,
+            0.008064516129032258,
+            0.06451612903225806,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "class_names": [
+          "N",
+          "AFIB/AFL",
+          "SND",
+          "Patterned Ventricular Ectopy",
+          "Patterned Atrial Ectopy",
+          "WAP/MAT"
+        ]
+      },
+      "test_bootstrap_ci": {
+        "n_cases": 73,
+        "n_bootstrap": 1000,
+        "macro_f1": {
+          "mean": 0.4018853821193653,
+          "std": 0.03768341017963286,
+          "ci_low": 0.32634151749078116,
+          "ci_high": 0.4710217132200681
+        },
+        "balanced_accuracy": {
+          "mean": 0.45821428868846886,
+          "std": 0.031182278965682268,
+          "ci_low": 0.40189191662559187,
+          "ci_high": 0.5404121595612705
+        },
+        "accuracy": {
+          "mean": 0.7880832188430991,
+          "std": 0.03406839802533853,
+          "ci_low": 0.7198314497392014,
+          "ci_high": 0.8532230550763081
+        }
+      },
+      "calibration_e7": {
+        "fit_summary": {
+          "temperature": 2.8321356773376465,
+          "val_nll_before": 1.750308632850647,
+          "val_nll_after": 1.0997014045715332
+        },
+        "test_ece_before": 0.08768809278159449,
+        "test_ece_after": 0.21228872877958965,
+        "test_mce_before": 0.1659398858363812,
+        "test_mce_after": 0.2983416386457155
+      },
+      "artifacts": {
+        "checkpoint": "results/sadia_ahmad_p0/e1_inception1d_ce/best_model.pt",
+        "confusion_matrix": "results/sadia_ahmad_p0/e1_inception1d_ce/confusion_matrix.png",
+        "reliability_diagram": "results/sadia_ahmad_p0/e1_inception1d_ce/reliability_diagram.png"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8381282893994341,
+          "val_macro_f1": 0.28986695544683755,
+          "val_balanced_accuracy": 0.3072237354072194
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6296315603368176,
+          "val_macro_f1": 0.28913998646435685,
+          "val_balanced_accuracy": 0.2878392863023038
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5283759836983409,
+          "val_macro_f1": 0.33456911862478694,
+          "val_balanced_accuracy": 0.4095531507874215
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4636469418046014,
+          "val_macro_f1": 0.12877109003338946,
+          "val_balanced_accuracy": 0.16662843159746119
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.43447032470734154,
+          "val_macro_f1": 0.11141624187754064,
+          "val_balanced_accuracy": 0.12555734966264906
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4039797740298757,
+          "val_macro_f1": 0.25340621120360235,
+          "val_balanced_accuracy": 0.2517886748319856
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3691023668007682,
+          "val_macro_f1": 0.308222654925222,
+          "val_balanced_accuracy": 0.29778507687805794
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.33162925216302813,
+          "val_macro_f1": 0.30759503645186065,
+          "val_balanced_accuracy": 0.3028857761074699
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.31511835393759163,
+          "val_macro_f1": 0.3571545204978966,
+          "val_balanced_accuracy": 0.42689711662346014
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.299655607930895,
+          "val_macro_f1": 0.37388732031684896,
+          "val_balanced_accuracy": 0.43685128383676824
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.2914012954860157,
+          "val_macro_f1": 0.10765665216756021,
+          "val_balanced_accuracy": 0.10758024952794394
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.28270548945230145,
+          "val_macro_f1": 0.13112819774505546,
+          "val_balanced_accuracy": 0.24889031085913169
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.270459121013833,
+          "val_macro_f1": 0.24579159640495518,
+          "val_balanced_accuracy": 0.26847557196541955
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.26238842673242985,
+          "val_macro_f1": 0.3740095019692416,
+          "val_balanced_accuracy": 0.4401309373809861
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.2555041831615245,
+          "val_macro_f1": 0.3357260792705814,
+          "val_balanced_accuracy": 0.3379372296197835
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.2508156587879503,
+          "val_macro_f1": 0.2786347763861795,
+          "val_balanced_accuracy": 0.2740410704075344
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.2421235894448807,
+          "val_macro_f1": 0.3713328623340301,
+          "val_balanced_accuracy": 0.42303450727870423
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.23234683470108614,
+          "val_macro_f1": 0.08416606444574444,
+          "val_balanced_accuracy": 0.20120399634303168
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.21488287193516065,
+          "val_macro_f1": 0.28294436220665203,
+          "val_balanced_accuracy": 0.36438729464836617
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.21403033531200008,
+          "val_macro_f1": 0.05459727423246207,
+          "val_balanced_accuracy": 0.17515566909048055
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.2107527553051251,
+          "val_macro_f1": 0.2312928748848434,
+          "val_balanced_accuracy": 0.32807146691195643
+        }
+      ]
+    },
+    "e3_vgg1d_weighted_ce": {
+      "run_name": "e3_vgg1d_weighted_ce",
+      "model": "vgg1d",
+      "loss": "weighted_ce",
+      "trainable_params": 408998,
+      "best_epoch": 11,
+      "best_val_macro_f1": 0.3785308339520373,
+      "test_metrics": {
+        "macro_f1": 0.389680058040864,
+        "balanced_accuracy": 0.4809667611155431,
+        "accuracy": 0.6372781065088757,
+        "macro_pr_auc": 0.44845273895829135,
+        "per_class": {
+          "N": {
+            "precision": 0.8637566137566137,
+            "recall": 0.6000459453250632,
+            "f1": 0.7081469432018436,
+            "pr_auc": 0.8818533406050408,
+            "support": 4353
+          },
+          "AFIB/AFL": {
+            "precision": 0.8032511210762332,
+            "recall": 0.8834771886559802,
+            "f1": 0.8414562536699941,
+            "pr_auc": 0.9492434787475496,
+            "support": 1622
+          },
+          "SND": {
+            "precision": 0.24897959183673468,
+            "recall": 0.20333333333333334,
+            "f1": 0.22385321100917432,
+            "pr_auc": 0.23763053247796487,
+            "support": 300
+          },
+          "Patterned Ventricular Ectopy": {
+            "precision": 0.3270440251572327,
+            "recall": 0.968944099378882,
+            "f1": 0.4890282131661442,
+            "pr_auc": 0.5575549157207189,
+            "support": 161
+          },
+          "Patterned Atrial Ectopy": {
+            "precision": 0.04523107177974434,
+            "recall": 0.23,
+            "f1": 0.07559572719802794,
+            "pr_auc": 0.04103807263402703,
+            "support": 200
+          },
+          "WAP/MAT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.023396093564446743,
+            "support": 124
+          }
+        },
+        "confusion_matrix_counts": [
+          [
+            2612,
+            266,
+            120,
+            279,
+            933,
+            143
+          ],
+          [
+            83,
+            1433,
+            52,
+            28,
+            16,
+            10
+          ],
+          [
+            87,
+            79,
+            61,
+            7,
+            6,
+            60
+          ],
+          [
+            4,
+            0,
+            0,
+            156,
+            1,
+            0
+          ],
+          [
+            129,
+            6,
+            12,
+            7,
+            46,
+            0
+          ],
+          [
+            109,
+            0,
+            0,
+            0,
+            15,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.6000459453250632,
+            0.06110728233402251,
+            0.027567195037904894,
+            0.06409372846312887,
+            0.21433494141971055,
+            0.032850907420169995
+          ],
+          [
+            0.051171393341553635,
+            0.8834771886559802,
+            0.032059186189889025,
+            0.01726263871763255,
+            0.009864364981504316,
+            0.006165228113440197
+          ],
+          [
+            0.29,
+            0.2633333333333333,
+            0.20333333333333334,
+            0.023333333333333334,
+            0.02,
+            0.2
+          ],
+          [
+            0.024844720496894408,
+            0.0,
+            0.0,
+            0.968944099378882,
+            0.006211180124223602,
+            0.0
+          ],
+          [
+            0.645,
+            0.03,
+            0.06,
+            0.035,
+            0.23,
+            0.0
+          ],
+          [
+            0.8790322580645161,
+            0.0,
+            0.0,
+            0.0,
+            0.12096774193548387,
+            0.0
+          ]
+        ],
+        "class_names": [
+          "N",
+          "AFIB/AFL",
+          "SND",
+          "Patterned Ventricular Ectopy",
+          "Patterned Atrial Ectopy",
+          "WAP/MAT"
+        ]
+      },
+      "test_bootstrap_ci": {
+        "n_cases": 73,
+        "n_bootstrap": 1000,
+        "macro_f1": {
+          "mean": 0.3829469308995112,
+          "std": 0.03729033741134948,
+          "ci_low": 0.30960309452756113,
+          "ci_high": 0.45481876949359756
+        },
+        "balanced_accuracy": {
+          "mean": 0.4802854105103132,
+          "std": 0.03831981681713641,
+          "ci_low": 0.41623821988081344,
+          "ci_high": 0.5620334667358464
+        },
+        "accuracy": {
+          "mean": 0.635604271029312,
+          "std": 0.04185238382223872,
+          "ci_low": 0.5498651981815874,
+          "ci_high": 0.7153032389999574
+        }
+      },
+      "calibration_e7": {
+        "fit_summary": {
+          "temperature": 3.004906415939331,
+          "val_nll_before": 1.7783869504928589,
+          "val_nll_after": 1.1779754161834717
+        },
+        "test_ece_before": 0.14657545888564996,
+        "test_ece_after": 0.13429563477326775,
+        "test_mce_before": 0.20434952012383112,
+        "test_mce_after": 0.18531592146734177
+      },
+      "artifacts": {
+        "checkpoint": "results/sadia_ahmad_p0/e3_vgg1d_weighted_ce/best_model.pt",
+        "confusion_matrix": "results/sadia_ahmad_p0/e3_vgg1d_weighted_ce/confusion_matrix.png",
+        "reliability_diagram": "results/sadia_ahmad_p0/e3_vgg1d_weighted_ce/reliability_diagram.png"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.2287574287631942,
+          "val_macro_f1": 0.004936865090667426,
+          "val_balanced_accuracy": 0.16666666666666666
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9070764340249016,
+          "val_macro_f1": 0.2900153225599461,
+          "val_balanced_accuracy": 0.38571479744639353
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6612864678022169,
+          "val_macro_f1": 0.004946021781519,
+          "val_balanced_accuracy": 0.16666666666666666
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.5277145936381186,
+          "val_macro_f1": 0.16582115550137785,
+          "val_balanced_accuracy": 0.2880575880552934
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.47285434773384377,
+          "val_macro_f1": 0.32618207758366174,
+          "val_balanced_accuracy": 0.4543719182683715
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.417737950329621,
+          "val_macro_f1": 0.2973648370417299,
+          "val_balanced_accuracy": 0.4127727795172735
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.37957612115149103,
+          "val_macro_f1": 0.14609545082901323,
+          "val_balanced_accuracy": 0.23541504149361772
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.33370412571140673,
+          "val_macro_f1": 0.25135593974024056,
+          "val_balanced_accuracy": 0.2556891681288296
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.336438898874959,
+          "val_macro_f1": 0.3643191274488102,
+          "val_balanced_accuracy": 0.4863550979987729
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.30310843928390196,
+          "val_macro_f1": 0.2485464982249331,
+          "val_balanced_accuracy": 0.3291551619294962
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.28491998999258517,
+          "val_macro_f1": 0.3785308339520373,
+          "val_balanced_accuracy": 0.48286834043392374
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.2762123852038468,
+          "val_macro_f1": 0.2349117726404745,
+          "val_balanced_accuracy": 0.2782191133002589
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.26662755078393124,
+          "val_macro_f1": 0.3727508490500265,
+          "val_balanced_accuracy": 0.4502849044725344
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.24257379900804907,
+          "val_macro_f1": 0.3623709620528324,
+          "val_balanced_accuracy": 0.419019907171644
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.24150758724550475,
+          "val_macro_f1": 0.03893112377092712,
+          "val_balanced_accuracy": 0.11784198973865433
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.18012030129550713,
+          "val_macro_f1": 0.18197345228175632,
+          "val_balanced_accuracy": 0.3028454934323676
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.17850765332690366,
+          "val_macro_f1": 0.2038255205070826,
+          "val_balanced_accuracy": 0.2046921023397407
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.16943347347549298,
+          "val_macro_f1": 0.3680975144837149,
+          "val_balanced_accuracy": 0.4623064840625091
+        }
+      ]
+    },
+    "e3_vgg1d_focal": {
+      "run_name": "e3_vgg1d_focal",
+      "model": "vgg1d",
+      "loss": "focal",
+      "trainable_params": 408998,
+      "best_epoch": 5,
+      "best_val_macro_f1": 0.41593088127806827,
+      "test_metrics": {
+        "macro_f1": 0.3679835973581688,
+        "balanced_accuracy": 0.4395236095210753,
+        "accuracy": 0.660207100591716,
+        "macro_pr_auc": 0.4706937630346555,
+        "per_class": {
+          "N": {
+            "precision": 0.7649493068487482,
+            "recall": 0.8492993337927865,
+            "f1": 0.8049205312431962,
+            "pr_auc": 0.8763570923056123,
+            "support": 4353
+          },
+          "AFIB/AFL": {
+            "precision": 1.0,
+            "recall": 0.2644882860665845,
+            "f1": 0.4183325207215992,
+            "pr_auc": 0.8672926776825074,
+            "support": 1622
+          },
+          "SND": {
+            "precision": 0.1783783783783784,
+            "recall": 0.66,
+            "f1": 0.28085106382978725,
+            "pr_auc": 0.17285251806349541,
+            "support": 300
+          },
+          "Patterned Ventricular Ectopy": {
+            "precision": 0.594017094017094,
+            "recall": 0.8633540372670807,
+            "f1": 0.7037974683544304,
+            "pr_auc": 0.8318873823737264,
+            "support": 161
+          },
+          "Patterned Atrial Ectopy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.02673326393124891,
+            "support": 200
+          },
+          "WAP/MAT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.049039643851342726,
+            "support": 124
+          }
+        },
+        "confusion_matrix_counts": [
+          [
+            3697,
+            0,
+            500,
+            89,
+            0,
+            67
+          ],
+          [
+            794,
+            429,
+            394,
+            5,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            198,
+            0,
+            0,
+            87
+          ],
+          [
+            12,
+            0,
+            10,
+            139,
+            0,
+            0
+          ],
+          [
+            191,
+            0,
+            8,
+            1,
+            0,
+            0
+          ],
+          [
+            124,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.8492993337927865,
+            0.0,
+            0.11486331265793706,
+            0.020445669653112796,
+            0.0,
+            0.015391683896163565
+          ],
+          [
+            0.48951911220715166,
+            0.2644882860665845,
+            0.24290998766954378,
+            0.0030826140567200987,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.29
+          ],
+          [
+            0.07453416149068323,
+            0.0,
+            0.062111801242236024,
+            0.8633540372670807,
+            0.0,
+            0.0
+          ],
+          [
+            0.955,
+            0.0,
+            0.04,
+            0.005,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "class_names": [
+          "N",
+          "AFIB/AFL",
+          "SND",
+          "Patterned Ventricular Ectopy",
+          "Patterned Atrial Ectopy",
+          "WAP/MAT"
+        ]
+      },
+      "test_bootstrap_ci": {
+        "n_cases": 73,
+        "n_bootstrap": 1000,
+        "macro_f1": {
+          "mean": 0.35653453105308996,
+          "std": 0.039473237451676586,
+          "ci_low": 0.27889232503982403,
+          "ci_high": 0.43092018937406656
+        },
+        "balanced_accuracy": {
+          "mean": 0.43683815103954277,
+          "std": 0.0504841542320348,
+          "ci_low": 0.3378846124083877,
+          "ci_high": 0.5311960329269049
+        },
+        "accuracy": {
+          "mean": 0.6587613433038716,
+          "std": 0.048148881943412825,
+          "ci_low": 0.5621243875666834,
+          "ci_high": 0.747304452464791
+        }
+      },
+      "calibration_e7": {
+        "fit_summary": {
+          "temperature": 1.2611640691757202,
+          "val_nll_before": 0.955051064491272,
+          "val_nll_after": 0.9339134097099304
+        },
+        "test_ece_before": 0.05336162813404606,
+        "test_ece_after": 0.05375031846073958,
+        "test_mce_before": 0.18937643488616118,
+        "test_mce_after": 0.477333720284279
+      },
+      "artifacts": {
+        "checkpoint": "results/sadia_ahmad_p0/e3_vgg1d_focal/best_model.pt",
+        "confusion_matrix": "results/sadia_ahmad_p0/e3_vgg1d_focal/confusion_matrix.png",
+        "reliability_diagram": "results/sadia_ahmad_p0/e3_vgg1d_focal/reliability_diagram.png"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.3618464943691396,
+          "val_macro_f1": 0.005334128012147271,
+          "val_balanced_accuracy": 0.16685784201269405
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.1989529218445433,
+          "val_macro_f1": 0.4041924967942794,
+          "val_balanced_accuracy": 0.461702467681387
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.1473224473437258,
+          "val_macro_f1": 0.014513015088561468,
+          "val_balanced_accuracy": 0.15423843095040618
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.12215565972496226,
+          "val_macro_f1": 0.20941823636674609,
+          "val_balanced_accuracy": 0.21428820472075405
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.10259817203588169,
+          "val_macro_f1": 0.41593088127806827,
+          "val_balanced_accuracy": 0.4216678362711103
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.09229996790535777,
+          "val_macro_f1": 0.39159535022011127,
+          "val_balanced_accuracy": 0.46521040298076194
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.08335121995794545,
+          "val_macro_f1": 0.2545280986086504,
+          "val_balanced_accuracy": 0.28161231266442815
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.07446408003999774,
+          "val_macro_f1": 0.2976783974116137,
+          "val_balanced_accuracy": 0.30096808356202853
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.07143227902995848,
+          "val_macro_f1": 0.409003600960985,
+          "val_balanced_accuracy": 0.46271422844620624
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.05459602070965966,
+          "val_macro_f1": 0.21933962100319113,
+          "val_balanced_accuracy": 0.25344368011774
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.049322314669977226,
+          "val_macro_f1": 0.3938837212771153,
+          "val_balanced_accuracy": 0.4472974460682539
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.04936608973407012,
+          "val_macro_f1": 0.32682832639956194,
+          "val_balanced_accuracy": 0.3623590250686332
+        }
+      ]
+    }
+  }
+}
