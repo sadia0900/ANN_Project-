@@ -1,0 +1,7 @@
+true_class,pred_N,pred_AFIB/AFL,pred_SND,pred_Patterned Ventricular Ectopy,pred_Patterned Atrial Ectopy,pred_WAP/MAT
+true_N,4123,7,102,93,8,20
+true_AFIB/AFL,38,1546,28,10,0,0
+true_SND,109,80,15,0,7,89
+true_Patterned Ventricular Ectopy,28,0,0,133,0,0
+true_Patterned Atrial Ectopy,129,0,7,6,58,0
+true_WAP/MAT,124,0,0,0,0,0
