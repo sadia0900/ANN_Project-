@@ -1,0 +1,15 @@
+{
+  "_comment": "E4 / H4 regularization and augmentation ablation. Each run changes ONE factor against 'ref' (M3, no regularization). 'm4_ref' is the M4 reference for the same comparison. Run one with: python -m src.train_resnet --run <name> --partition 0",
+  "runs": {
+    "ref":            {"model": "m3"},
+    "m4_ref":         {"model": "m4"},
+    "dropout_0.2":    {"model": "m3", "dropout": 0.2},
+    "dropout_0.5":    {"model": "m3", "dropout": 0.5},
+    "l2_1e-4":        {"model": "m3", "weight_decay": 1e-4},
+    "l2_1e-3":        {"model": "m3", "weight_decay": 1e-3},
+    "time_shift":     {"model": "m3", "shift": true},
+    "amp_scale":      {"model": "m3", "scale": true},
+    "noise_injection":{"model": "m3", "noise": true},
+    "all_reg_aug":    {"model": "m3", "dropout": 0.2, "weight_decay": 1e-4, "shift": true, "scale": true, "noise": true}
+  }
+}
